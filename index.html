@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
+<script>
+(function(){
+  try{
+    if(localStorage.getItem('review_records')) return;
+    var x=new XMLHttpRequest();
+    x.open('GET','./review-data.json',false);
+    x.send(null);
+    if(x.status!==200 && x.status!==0) return;
+    var d=JSON.parse(x.responseText);
+    if(d.records) localStorage.setItem('review_records',JSON.stringify(d.records));
+    if(d.weeks) localStorage.setItem('review_weekly',JSON.stringify(d.weeks));
+    if(d.months) localStorage.setItem('review_monthly',JSON.stringify(d.months));
+    if(d.mlinks) localStorage.setItem('review_mlinks',JSON.stringify(d.mlinks));
+  }catch(e){}
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>观自在 · 每日记录</title>
